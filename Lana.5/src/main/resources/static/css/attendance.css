@@ -1,0 +1,147 @@
+/* Student 5 - Attendance */
+
+.attendance-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.attendance-search {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    max-width: 620px;
+}
+
+.attendance-search input,
+.check-in-form input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #cfd4dc;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: white;
+    font: inherit;
+}
+
+.attendance-search input:focus,
+.check-in-form input:focus {
+    outline: 2px solid rgba(47, 111, 237, 0.15);
+    border-color: #2f6fed;
+}
+
+.attendance-card,
+.check-in-card {
+    margin-top: 18px;
+    background: white;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.check-in-card {
+    padding: 22px;
+    max-width: 720px;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table th,
+.attendance-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #eaecf0;
+    text-align: left;
+}
+
+.attendance-table th {
+    background: #f9fafb;
+    color: #475467;
+    font-size: 13px;
+}
+
+.check-in-form {
+    display: grid;
+    gap: 16px;
+}
+
+.check-in-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field-error,
+.form-error {
+    color: #b42318;
+    font-size: 13px;
+}
+
+.form-error,
+.page-message {
+    margin-top: 16px;
+    padding: 11px 13px;
+    border-radius: 8px;
+}
+
+.form-error {
+    background: #fef3f2;
+}
+
+.page-message {
+    background: #ecfdf3;
+    color: #067647;
+}
+
+.form-actions,
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.button,
+.button-secondary {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button {
+    background: #2f6fed;
+    color: white;
+}
+
+.button-secondary {
+    background: #eef2f6;
+    color: #344054;
+}
+
+.empty-state {
+    padding: 35px;
+    text-align: center;
+    color: #667085;
+}
+
+@media (max-width: 850px) {
+    .attendance-toolbar {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-search {
+        max-width: none;
+    }
+
+    .attendance-card {
+        overflow-x: auto;
+    }
+}

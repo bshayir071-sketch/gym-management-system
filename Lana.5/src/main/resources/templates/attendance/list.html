@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/attendance.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('attendance')}"></div>
+
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Attendance Management</p>
+                    <h2>Attendance</h2>
+                    <p>Record and review gym member visits.</p>
+                </div>
+            </section>
+
+            <div class="page-message" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+            <div class="attendance-toolbar">
+                <form class="attendance-search" th:action="@{/attendance}" method="get">
+                    <input type="text" name="search" th:value="${search}"
+                           placeholder="Search by member code or name">
+                    <button class="button-secondary" type="submit">Search</button>
+                    <a class="button-secondary" th:href="@{/attendance}">Clear</a>
+                </form>
+
+                <div class="toolbar-actions">
+                    <a class="button-secondary"
+                       th:href="@{/attendance(today=true)}"
+                       th:if="${!todayOnly}">Today's Attendance</a>
+
+                    <a class="button-secondary"
+                       th:href="@{/attendance}"
+                       th:if="${todayOnly}">Show All</a>
+
+                    <a class="button" th:href="@{/attendance/check-in}">Check In Member</a>
+                </div>
+            </div>
+
+            <section class="attendance-card">
+                <table class="attendance-table" th:if="${!attendanceRecords.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Member Code</th>
+                        <th>Member</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Recorded By</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="record : ${attendanceRecords}">
+                        <td th:text="${record.member.memberCode}">MBR-0001</td>
+                        <td th:text="${record.member.fullName}">Member Name</td>
+                        <td th:text="${#temporals.format(record.checkInTime, 'yyyy-MM-dd')}">2026-11-26</td>
+                        <td th:text="${#temporals.format(record.checkInTime, 'HH:mm')}">18:30</td>
+                        <td th:text="${record.recordedBy.fullName}">Staff</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="empty-state" th:if="${attendanceRecords.isEmpty()}">
+                    No attendance records found.
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

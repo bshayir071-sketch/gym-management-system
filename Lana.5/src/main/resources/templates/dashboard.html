@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></div>
+
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">System Overview</p>
+                    <h2>Dashboard</h2>
+                    <p>The values below are read from the gym database.</p>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="dashboard-card">
+                    <span>Total Members</span>
+                    <strong th:text="${stats.totalMembers}">0</strong>
+                </article>
+
+                <article class="dashboard-card">
+                    <span>Active Memberships</span>
+                    <strong th:text="${stats.activeMemberships}">0</strong>
+                </article>
+
+                <article class="dashboard-card">
+                    <span>Expired Memberships</span>
+                    <strong th:text="${stats.expiredMemberships}">0</strong>
+                </article>
+
+                <article class="dashboard-card">
+                    <span>Today's Attendance</span>
+                    <strong th:text="${stats.todaysAttendance}">0</strong>
+                </article>
+
+                <article class="dashboard-card">
+                    <span>Total Payments</span>
+                    <strong th:text="${stats.totalPayments}">0</strong>
+                </article>
+            </section>
+
+            <section class="dashboard-actions">
+                <h3>Quick Access</h3>
+                <div class="quick-links">
+                    <a th:href="@{/members}">Members</a>
+                    <a th:href="@{/subscriptions}">Subscriptions</a>
+                    <a th:href="@{/payments}">Payments</a>
+                    <a th:href="@{/attendance/check-in}">Check In Member</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

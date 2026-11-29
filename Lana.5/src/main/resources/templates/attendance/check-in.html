@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check In | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/attendance.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('attendance')}"></div>
+
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Attendance Management</p>
+                    <h2>Check In Member</h2>
+                    <p>Enter the member code. The system checks the member and active subscription before recording attendance.</p>
+                </div>
+            </section>
+
+            <div class="form-error" th:if="${formError}" th:text="${formError}"></div>
+
+            <section class="check-in-card">
+                <form class="check-in-form"
+                      th:action="@{/attendance/check-in}"
+                      th:object="${attendanceForm}"
+                      method="post">
+
+                    <div>
+                        <label for="memberCode">Member Code</label>
+                        <input id="memberCode" type="text" th:field="*{memberCode}"
+                               placeholder="Example: MBR-A1B2C3D4">
+                        <span class="field-error"
+                              th:if="${#fields.hasErrors('memberCode')}"
+                              th:errors="*{memberCode}">
+                        </span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button" type="submit">Record Attendance</button>
+                        <a class="button-secondary" th:href="@{/attendance}">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
