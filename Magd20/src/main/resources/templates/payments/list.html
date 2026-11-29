@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+    <link rel="stylesheet" th:href="@{/css/payments.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('payments')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Payment Management</p>
+                    <h2>Payments</h2>
+                    <p>View payments recorded for gym subscriptions.</p>
+                </div>
+            </section>
+
+            <div class="module-toolbar">
+                <div>
+                    <a class="button-secondary" th:if="${selectedMemberId != null}" th:href="@{/payments}">Show All</a>
+                </div>
+                <a class="button" th:href="@{/payments/new}">Record Payment</a>
+            </div>
+
+            <section class="module-card">
+                <table class="module-table" th:if="${!payments.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Member</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Recorded By</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="payment : ${payments}">
+                        <td th:text="${payment.id}">1</td>
+                        <td th:text="${payment.subscription.member.fullName}">Member</td>
+                        <td th:text="${payment.subscription.plan.name}">Plan</td>
+                        <td class="payment-amount" th:text="${payment.amount}">150.00</td>
+                        <td th:text="${payment.paymentMethod}">CASH</td>
+                        <td th:text="${payment.paymentDate}">2026-11-26</td>
+                        <td th:text="${payment.recordedBy.fullName}">Staff</td>
+                        <td>
+                            <div class="module-actions">
+                                <a class="text-link" th:href="@{/payments/{id}(id=${payment.id})}">View</a>
+                                <a class="text-link"
+                                   th:href="@{/payments(memberId=${payment.subscription.member.id})}">Member History</a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="empty-state" th:if="${payments.isEmpty()}">No payments found.</div>
+            </section>
+
+            <div class="api-note">
+                REST API:
+                <code>GET /api/members/{memberId}/payments</code>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Details | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('subscriptions')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Membership Management</p>
+                    <h2>Subscription Details</h2>
+                    <p th:text="${subscription.member.fullName}">Member</p>
+                </div>
+            </section>
+
+            <div class="page-message" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+            <section class="module-details-card">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Member</span>
+                        <strong th:text="${subscription.member.memberCode + ' - ' + subscription.member.fullName}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Plan</span>
+                        <strong th:text="${subscription.plan.name}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Start Date</span>
+                        <strong th:text="${subscription.startDate}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>End Date</span>
+                        <strong th:text="${subscription.endDate}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Status</span>
+                        <strong th:text="${subscription.status}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Created By</span>
+                        <strong th:text="${subscription.createdBy.fullName}"></strong>
+                    </div>
+                </div>
+
+                <div class="module-actions" style="margin-top: 22px;">
+                    <a class="button" th:href="@{/payments/new(subscriptionId=${subscription.id})}">Record Payment</a>
+                    <a class="button-secondary" th:href="@{/subscriptions/{id}/renew(id=${subscription.id})}">Renew Membership</a>
+                    <a class="button-secondary"
+                       th:href="@{/subscriptions(memberId=${subscription.member.id})}">Member History</a>
+                    <a class="button-secondary" th:href="@{/subscriptions}">Back</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

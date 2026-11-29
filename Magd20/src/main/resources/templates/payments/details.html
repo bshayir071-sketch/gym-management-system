@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('payments')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Payment Management</p>
+                    <h2>Payment Details</h2>
+                    <p th:text="${'Payment #' + payment.id}">Payment #1</p>
+                </div>
+            </section>
+
+            <div class="page-message" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+            <section class="module-details-card">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Member</span>
+                        <strong th:text="${payment.subscription.member.fullName}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Membership Plan</span>
+                        <strong th:text="${payment.subscription.plan.name}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Amount</span>
+                        <strong th:text="${payment.amount}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Payment Method</span>
+                        <strong th:text="${payment.paymentMethod}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Payment Date</span>
+                        <strong th:text="${payment.paymentDate}"></strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Recorded By</span>
+                        <strong th:text="${payment.recordedBy.fullName}"></strong>
+                    </div>
+                </div>
+
+                <div class="module-actions" style="margin-top: 22px;">
+                    <a class="button-secondary" th:href="@{/payments}">Back to Payments</a>
+                    <a class="button-secondary"
+                       th:href="@{/payments(memberId=${payment.subscription.member.id})}">Member Payment History</a>
+                    <a class="button-secondary"
+                       th:href="@{/subscriptions/{id}(id=${payment.subscription.id})}">View Subscription</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('subscriptions')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Membership Management</p>
+                    <h2>Subscriptions</h2>
+                    <p>View membership periods and renewal history.</p>
+                </div>
+            </section>
+
+            <div class="module-toolbar">
+                <div>
+                    <a class="button-secondary" th:if="${selectedMemberId != null}" th:href="@{/subscriptions}">Show All</a>
+                </div>
+                <a class="button" th:href="@{/subscriptions/new}">New Subscription</a>
+            </div>
+
+            <section class="module-card">
+                <table class="module-table" th:if="${!subscriptions.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Plan</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Status</th>
+                        <th>Created By</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="subscription : ${subscriptions}">
+                        <td th:text="${subscription.member.fullName}">Member</td>
+                        <td th:text="${subscription.plan.name}">Plan</td>
+                        <td th:text="${subscription.startDate}">2026-11-26</td>
+                        <td th:text="${subscription.endDate}">2026-12-25</td>
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${subscription.status.name() == 'ACTIVE'} ? ' status-active' : ' status-expired'"
+                                  th:text="${subscription.status}">ACTIVE</span>
+                        </td>
+                        <td th:text="${subscription.createdBy.fullName}">Staff</td>
+                        <td>
+                            <div class="module-actions">
+                                <a class="text-link" th:href="@{/subscriptions/{id}(id=${subscription.id})}">View</a>
+                                <a class="text-link"
+                                   th:href="@{/subscriptions(memberId=${subscription.member.id})}">History</a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="empty-state" th:if="${subscriptions.isEmpty()}">No subscriptions found.</div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

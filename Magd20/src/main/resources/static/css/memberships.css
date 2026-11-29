@@ -1,0 +1,212 @@
+/* Student 4 - Membership Plans and Subscriptions */
+
+.module-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.module-card,
+.module-form-card,
+.module-details-card {
+    margin-top: 18px;
+    background: white;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.module-form-card,
+.module-details-card {
+    padding: 22px;
+}
+
+.module-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.module-table th,
+.module-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #eaecf0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.module-table th {
+    background: #f9fafb;
+    color: #475467;
+    font-size: 13px;
+}
+
+.module-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.module-form {
+    display: grid;
+    gap: 17px;
+}
+
+.module-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.module-form .form-group {
+    display: grid;
+    gap: 7px;
+}
+
+.module-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.module-form input,
+.module-form select {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #cfd4dc;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: white;
+    font: inherit;
+}
+
+.module-form input:focus,
+.module-form select:focus {
+    outline: 2px solid rgba(47, 111, 237, 0.15);
+    border-color: #2f6fed;
+}
+
+.module-actions,
+.form-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.button,
+.button-secondary,
+.button-danger,
+.button-success {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button {
+    background: #2f6fed;
+    color: white;
+}
+
+.button-secondary {
+    background: #eef2f6;
+    color: #344054;
+}
+
+.button-danger {
+    background: #fef3f2;
+    color: #b42318;
+}
+
+.button-success {
+    background: #ecfdf3;
+    color: #067647;
+}
+
+.text-link {
+    color: #2f6fed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: #ecfdf3;
+    color: #067647;
+}
+
+.status-inactive,
+.status-expired,
+.status-cancelled {
+    background: #fef3f2;
+    color: #b42318;
+}
+
+.field-error,
+.form-error {
+    color: #b42318;
+    font-size: 13px;
+}
+
+.form-error,
+.page-message {
+    margin-top: 16px;
+    padding: 11px 13px;
+    border-radius: 8px;
+}
+
+.form-error {
+    background: #fef3f2;
+}
+
+.page-message {
+    background: #ecfdf3;
+    color: #067647;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-item {
+    border-bottom: 1px solid #eaecf0;
+    padding-bottom: 12px;
+}
+
+.detail-item span {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.empty-state {
+    padding: 35px;
+    text-align: center;
+    color: #667085;
+}
+
+@media (max-width: 850px) {
+    .module-toolbar,
+    .module-form .form-row,
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .module-card {
+        overflow-x: auto;
+    }
+}

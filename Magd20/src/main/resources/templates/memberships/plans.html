@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('plans')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Membership Management</p>
+                    <h2>Membership Plans</h2>
+                    <p>Manage the plans offered by the gym.</p>
+                </div>
+            </section>
+
+            <div class="page-message" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+            <div class="module-toolbar">
+                <span></span>
+                <a class="button" th:href="@{/plans/new}">Add Plan</a>
+            </div>
+
+            <section class="module-card">
+                <table class="module-table" th:if="${!plans.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Duration</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="plan : ${plans}">
+                        <td th:text="${plan.name}">Monthly</td>
+                        <td th:text="${plan.durationMonths + ' month(s)'}">1 month</td>
+                        <td th:text="${plan.price}">150.00</td>
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${plan.active} ? ' status-active' : ' status-inactive'"
+                                  th:text="${plan.active} ? 'ACTIVE' : 'INACTIVE'">ACTIVE</span>
+                        </td>
+                        <td>
+                            <div class="module-actions">
+                                <a class="text-link" th:href="@{/plans/{id}/edit(id=${plan.id})}">Edit</a>
+                                <form th:action="@{/plans/{id}/status(id=${plan.id})}" method="post">
+                                    <button type="submit"
+                                            th:class="${plan.active} ? 'button-danger' : 'button-success'"
+                                            th:text="${plan.active} ? 'Deactivate' : 'Activate'">
+                                        Change
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="empty-state" th:if="${plans.isEmpty()}">No membership plans found.</div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

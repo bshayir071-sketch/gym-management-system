@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Subscription | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/memberships.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('subscriptions')}"></div>
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Membership Management</p>
+                    <h2>New Subscription</h2>
+                    <p>Assign an active membership plan to a member.</p>
+                </div>
+            </section>
+
+            <div class="form-error" th:if="${formError}" th:text="${formError}"></div>
+
+            <section class="module-form-card">
+                <form class="module-form"
+                      th:action="@{/subscriptions}"
+                      th:object="${subscriptionForm}"
+                      method="post">
+
+                    <div class="form-group">
+                        <label for="memberId">Member</label>
+                        <select id="memberId" th:field="*{memberId}">
+                            <option value="">Select member</option>
+                            <option th:each="member : ${members}"
+                                    th:value="${member.id}"
+                                    th:text="${member.memberCode + ' - ' + member.fullName}">
+                            </option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('memberId')}" th:errors="*{memberId}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planId">Membership Plan</label>
+                        <select id="planId" th:field="*{planId}">
+                            <option value="">Select plan</option>
+                            <option th:each="plan : ${plans}"
+                                    th:value="${plan.id}"
+                                    th:text="${plan.name + ' - ' + plan.durationMonths + ' month(s) - ' + plan.price}">
+                            </option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('planId')}" th:errors="*{planId}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input id="startDate" type="date" th:field="*{startDate}">
+                        <span class="field-error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button" type="submit">Create Subscription</button>
+                        <a class="button-secondary" th:href="@{/subscriptions}">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
