@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Details | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/members.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('members')}"></div>
+
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Member Management</p>
+                    <h2 th:text="${member.fullName}">Member Name</h2>
+                    <p th:text="${member.memberCode}">MBR-0001</p>
+                </div>
+            </section>
+
+            <div class="page-message" th:if="${successMessage}" th:text="${successMessage}">
+                Operation completed successfully.
+            </div>
+
+            <section class="details-card">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span>Member Code</span>
+                        <strong th:text="${member.memberCode}">MBR-0001</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Status</span>
+                        <strong>
+                            <span class="status-badge"
+                                  th:classappend="${member.status.name() == 'ACTIVE'} ? ' status-active' : ' status-inactive'"
+                                  th:text="${member.status}">ACTIVE</span>
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Full Name</span>
+                        <strong th:text="${member.fullName}">Member Name</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Phone</span>
+                        <strong th:text="${member.phone}">0500000000</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Gender</span>
+                        <strong th:text="${member.gender}">MALE</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Date of Birth</span>
+                        <strong th:text="${member.dateOfBirth}">2000-01-01</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Registration Date</span>
+                        <strong th:text="${member.registrationDate}">2026-11-26</strong>
+                    </div>
+                </div>
+
+                <div class="details-actions">
+                    <a class="button" th:href="@{/members/{id}/edit(id=${member.id})}">Edit Member</a>
+                    <a class="button-secondary" th:href="@{/members}">Back to Members</a>
+
+                    <form th:action="@{/members/{id}/status(id=${member.id})}" method="post">
+                        <button type="submit"
+                                th:class="${member.status.name() == 'ACTIVE'} ? 'button-danger' : 'button-success'"
+                                th:text="${member.status.name() == 'ACTIVE'} ? 'Deactivate Member' : 'Activate Member'">
+                            Change Status
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

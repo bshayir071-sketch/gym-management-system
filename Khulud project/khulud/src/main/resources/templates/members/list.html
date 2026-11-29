@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | Gym Management System</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/members.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar('members')}"></div>
+
+    <div class="app-content">
+        <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">Member Management</p>
+                    <h2>Gym Members</h2>
+                    <p>Register members and keep their basic information up to date.</p>
+                </div>
+            </section>
+
+            <div class="members-toolbar">
+                <form class="search-form" th:action="@{/members}" method="get">
+                    <input type="text" name="search" th:value="${search}"
+                           placeholder="Search by member code, name or phone">
+                    <button class="button-secondary" type="submit">Search</button>
+                    <a class="button-secondary" th:href="@{/members}">Clear</a>
+                </form>
+
+                <a class="button" th:href="@{/members/new}">Add Member</a>
+            </div>
+
+            <section class="table-card">
+                <table class="members-table" th:if="${!members.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Member Code</th>
+                        <th>Full Name</th>
+                        <th>Phone</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="member : ${members}">
+                        <td th:text="${member.memberCode}">MBR-0001</td>
+                        <td th:text="${member.fullName}">Member Name</td>
+                        <td th:text="${member.phone}">0500000000</td>
+                        <td th:text="${member.registrationDate}">2026-11-26</td>
+                        <td>
+                            <span class="status-badge"
+                                  th:classappend="${member.status.name() == 'ACTIVE'} ? ' status-active' : ' status-inactive'"
+                                  th:text="${member.status}">ACTIVE</span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="text-link" th:href="@{/members/{id}(id=${member.id})}">View</a>
+                                <a class="text-link" th:href="@{/members/{id}/edit(id=${member.id})}">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="empty-state" th:if="${members.isEmpty()}">
+                    No members found.
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
